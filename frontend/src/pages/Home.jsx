@@ -96,24 +96,54 @@ const TESTIMONIALS = [
   },
 ];
 
+
 const FAQS = [
   {
-    q: "What NDT methods does BIX offer?",
-    a: "BIX offers Radiography (RT), Ultrasonic Testing (UT), Phased Array (PAUT), TOFD, LRUT, Digital Radiography, PMI, MPI, DPT, Hardness Testing, Metallurgical Inspection, PWHT, Vacuum Box Testing and more.",
+    q: "Why is NDT important for the industrial sector?",
+    a: "Non-destructive testing (NDT) is important in the industrial sector because it evaluates the safety, quality, and integrity of materials, components, and structures without causing damage or rendering them unusable.",
+  },
+  {
+    q: "Where is NDT used?",
+    a: "NDT is widely used across multiple industries, including oil and gas (pipelines, storage tanks, pressure vessels, refineries, and offshore installations); power generation (boilers, turbines, and steam lines); petrochemical and fertilizer plants; shipbuilding and marine; and manufacturing and construction (welded structures, castings, forgings, and fabricated components).",
+  },
+  {
+    q: "How often should we conduct NDT inspections on our equipment?",
+    a: "Inspection frequency depends on several factors, including equipment criticality, operating conditions, regulatory requirements, manufacturer recommendations, and historical performance. High-risk equipment, such as pressure vessels, may require annual or semi-annual inspections, while less critical components may follow longer inspection cycles.",
+  },
+  {
+    q: "Does NDT damage the material being inspected?",
+    a: "No. NDT methods are designed to inspect materials without damaging them. However, some methods may require surface preparation, couplants, penetrants, or other inspection-related procedures.",
+  },
+  {
+    q: "Can NDT detect all types of defects?",
+    a: "While NDT is highly effective, no single method can detect every possible type of defect. Comprehensive inspection programs often combine multiple complementary techniques. For example, liquid penetrant testing detects surface-breaking cracks but cannot identify internal defects that radiographic or ultrasonic testing can reveal. BIX applies the appropriate inspection methods to identify defects based on specific equipment and operating conditions.",
+  },
+  {
+    q: "Which NDT method is best for weld inspection?",
+    a: "There is no single best method for every weld. Radiographic Testing (RT) and Ultrasonic Testing (UT/PAUT) are commonly used to examine internal weld discontinuities, while Magnetic Particle Testing (MT) and Liquid Penetrant Testing (PT) identify surface-breaking defects. Method selection depends on applicable codes, acceptance criteria, material, and inspection requirements.",
+  },
+  {
+    q: "Can NDT determine whether equipment is safe to operate?",
+    a: "NDT provides important information about material condition and discontinuities, but it does not independently guarantee fitness for service. Inspection findings may need to be evaluated against engineering criteria, operating conditions, and applicable fitness-for-service requirements.",
+  },
+  {
+    q: "What qualifications should NDT technicians have?",
+    a: "Reputable NDT technicians should hold certifications relevant to their inspection methods, typically following standards such as ASNT SNT-TC-1A, ISO 9712, or equivalent. Certification levels (Level I, II, and III) indicate different levels of competence and responsibility. At BIX, technicians maintain relevant certifications and undergo regular training to stay updated with industry standards and technologies.",
+  },
+  {
+    q: "What is ISO/IEC 17025, and why is it important for NDT?",
+    a: "ISO/IEC 17025:2017 is the international standard specifying general requirements for the competence, impartiality, and consistent operation of testing and calibration laboratories. In the NDT industry, it helps demonstrate that testing activities are performed by competent personnel using appropriate methods, suitable equipment, controlled procedures, and reliable reporting systems.",
   },
   {
     q: "Is BIX internationally accredited?",
-    a: "Yes. BIX is ISO/IEC 17025:2017 BAB accredited, ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 certified, and endorsed by BV, DNV-GL and RINA for marine NDT services.",
-  },
-  {
-    q: "Does BIX provide services outside Dhaka?",
-    a: "Yes. BIX operates all over Bangladesh, including Chattogram and project sites nationwide, with offices in Dhaka and Chattogram.",
+    a: "Yes. BIX is an ISO/IEC 17025:2017 BAB-accredited company. It is also certified to ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 standards, and is endorsed by BV for marine NDT services.",
   },
   {
     q: "How can I request a service quotation?",
-    a: "Use the Contact page form, call +880 1712 519 316, or email faiz@bixndt.com and our team will respond promptly.",
+    a: "You can request a quotation through the Contact page form, call +880 1712 519 316 (CEO), or contact +880 1963 622 600 (Manager). Our team will assist you with your requirements.",
   },
 ];
+
 
 export default function Home() {
   const [services, setServices] = useState([]);
@@ -173,9 +203,7 @@ export default function Home() {
 
           {/* Description */}
           <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/75 leading-relaxed max-w-xl sm:max-w-2xl lg:max-w-3xl mx-auto mb-7 sm:mb-8 px-2">
-            Trusted NDT & Industrial Inspection partner since 1995 —
-            Radiography, Ultrasonic, PAUT, PMI, Lifting Equipment and Rope
-            Access services across Bangladesh.
+            Banner	Trusted NDT & Industrial Inspection partner since 1995 — Radiography, Ultrasonic, PAUT, PMI, Lifting Equipment and Rope Access services across Bangladesh.	Trusted NDT & Industrial Inspection Partner since 1995 — RT, UT, PAUT, MPI, DPT, PMI, RLA/FFS and Industrial Rope Access Inspection Services across Bangladesh.
           </p>
 
           {/* <StatsCounter /> */}
@@ -200,7 +228,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="What We Do"
             title="Our Services"
-            subtitle="Comprehensive NDT and industrial inspection services delivered by ASNT-certified professionals."
+            subtitle="Comprehensive NDT and Industrial Inspection Services performed by Certified & Experienced Professionals."
           />
           {loading ? (
             <Loader />
