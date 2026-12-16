@@ -3,38 +3,48 @@ import bg from "../assets/image/b4.webp"; // swap for any dark industrial photo
 
 // Content comes from the BIX brochure. Add or remove items freely:
 // the ring spaces any number of nodes evenly (4 to 6 looks best).
+
+
 const SOLUTIONS = [
   {
     id: "ndt",
-    label: "NDT Inspection & Examination",
+    label: "Conventional NDT / NDE",
     description:
-      "Radiography, ultrasonic, magnetic particle and dye penetrant testing by certified teams, with reports issued to the applicable codes and standards.",
+      "RT, UT, MPI, DPT and other conventional inspection methods ensure the quality, safety, and reliability of industrial equipment, pipelines, welds, and structures.",
   },
   {
     id: "advanced",
-    label: "Advanced NDT",
+    label: "Advanced NDT / NDE",
     description:
-      "Phased array, TOFD, long range ultrasonics, digital radiography and PMI give faster, more detailed weld and corrosion inspection with a permanent record.",
+      "PAUT, TOFD, LRUT, SRUT, Digital Radiography, and PMI provide detailed inspections, improved defect detection, and greater accuracy.",
   },
   {
     id: "heat",
-    label: "Heat Treatment (PWHT)",
+    label: "Heat Treatment Service",
     description:
-      "Post weld heat treatment with automatic resistance and induction machines relieves residual stress and reduces the risk of cracking in welded joints.",
+      "Controlled heating and cooling using resistance or induction machines relieves residual stress, improves material properties, and ensures structural integrity.",
+  },
+  {
+    id: "rla",
+    label: "RLA / FFS",
+    description:
+      "Engineering assessments evaluate structural integrity, operational suitability, and remaining service life of industrial equipment and critical assets.",
   },
   {
     id: "lifting",
     label: "Lifting Equipment Inspection",
     description:
-      "Load tests plus visual and NDT examination of lifting equipment to British and international standards, ending with a Report of Thorough Examination.",
+      "Inspections identify mechanical defects, structural damage, wear, and safety hazards while ensuring compliance with industry standards.",
   },
   {
     id: "rope",
-    label: "Rope Access Services",
+    label: "Rope Access Service",
     description:
-      "IRATA certified teams carry out NDT, hull and coating inspection where scaffolding is slow or costly, cutting cost and interference with other work.",
+      "IRATA-certified personnel perform conventional and advanced NDT inspections in elevated and difficult-to-reach industrial locations.",
   },
 ];
+
+
 
 const RING_RADIUS = 38; // % of the square container
 
@@ -90,9 +100,7 @@ export default function ExploreSolutions() {
             Explore our solutions
           </h2>
           <p className="text-white/80 leading-relaxed max-w-md">
-            From conventional radiography to phased array, heat treatment and rope access, BIX
-            brings an ISO/IEC 17025:2017 accredited team to pipelines, power plants, refineries and
-            shipyards across Bangladesh.
+            From conventional NDT method to Advance NDT Method, Heat Treatment, RLA / FFS, Rope Access & Load Test Service. BIX is Bangladesh’s accredited NDT service provider, operating in compliance with ISO/IEC 17025:2017 and delivering comprehensive Non-Destructive Testing (NDT) services nationwide. We serve a wide range of industries, including pipelines, process plants, power stations, refineries, shipyards, and other industrial facilities.
           </p>
         </div>
 

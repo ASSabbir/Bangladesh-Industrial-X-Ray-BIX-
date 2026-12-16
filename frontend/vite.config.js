@@ -17,11 +17,11 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api": {
-        target: "https://bix-omega.vercel.app",
+        target: "https://bangladesh-industrial-x-ray-bix-lemon.vercel.app",
         changeOrigin: true,
       },
       "/uploads": {
-        target: "https://bix-omega.vercel.app",
+        target: "https://bangladesh-industrial-x-ray-bix-lemon.vercel.app",
         changeOrigin: true,
       },
     },
