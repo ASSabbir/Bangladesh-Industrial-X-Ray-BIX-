@@ -9,8 +9,8 @@ const config = {
   ],
   fields: [
     { name: "title", label: "Title", kind: "text", required: true, placeholder: "ASNT Level I & II Radiographic Testing (RT) Course" },
-    { name: "courseDescription", label: "Course Description", kind: "textarea" },
-    { name: "details", label: "Details", kind: "textarea" },
+    { name: "courseDescription", label: "Course Description", kind: "richtext" },
+    { name: "details", label: "Details", kind: "richtext" },
     { name: "duration", label: "Duration", kind: "text", placeholder: "10 Days" },
     { name: "schedule", label: "Schedule", kind: "textarea" },
     { name: "certificationInfo", label: "Certification Info", kind: "textarea" },

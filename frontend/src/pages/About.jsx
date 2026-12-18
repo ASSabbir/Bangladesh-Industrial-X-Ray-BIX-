@@ -3,7 +3,7 @@ import SectionHeading from "../components/SectionHeading";
 import PageImage from "../components/PageImage";
 import img1 from "../assets/image/b5.webp";
 import img2 from "../assets/image/ceo.webp";
-import img3 from "../assets/image/Team2.png";
+import img3 from "../assets/image/team2.webp";
 
 const STRENGTHS = [
   "90+ trained and certified NDT personnel",

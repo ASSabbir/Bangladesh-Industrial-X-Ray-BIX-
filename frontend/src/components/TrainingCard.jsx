@@ -1,3 +1,4 @@
+import { plainText } from "../utils/richText";
 import { Link } from "react-router-dom";
 import PageImage from "./PageImage";
 
@@ -17,7 +18,7 @@ export default function TrainingCard({ item }) {
         <h3 className="font-semibold text-primary text-lg mb-2 group-hover:text-accent transition-colors">
           {item.title}
         </h3>
-        <p className="text-textmuted text-sm mb-4 line-clamp-3 flex-1">{item.courseDescription}</p>
+        <p className="text-textmuted text-sm mb-4 line-clamp-3 flex-1">{plainText(item.courseDescription)}</p>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-textmuted mb-2">
           {item.duration && <span><strong className="text-primary/80">Duration:</strong> {item.duration}</span>}
         </div>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import {
-  MdDashboard, MdBuild, MdPhotoLibrary, MdWork, MdSchool,
+  MdDashboard, MdBuild, MdPhotoLibrary, MdWork, MdSchool, MdSecurity,
 } from "react-icons/md";
 import { FiMenu, FiChevronLeft, FiLogOut } from "react-icons/fi";
 import logo from "../assets/image/logo.png";
@@ -14,11 +14,12 @@ const LINKS = [
   { to: "/admin/gallery", label: "Gallery", icon: MdPhotoLibrary, color: "text-fuchsia-500" },
   { to: "/admin/projects", label: "Completed Projects", icon: MdWork, color: "text-rose-500" },
   { to: "/admin/training", label: "Training", icon: MdSchool, color: "text-indigo-500" },
+  { to: "/admin/security", label: "Security", icon: MdSecurity, color: "text-sky-500" },
 ];
 
 export default function AdminLayout() {
   const { admin, logout } = useAuth();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => window.innerWidth < 768);
 
   return (
     <div className="min-h-screen flex bg-background">
@@ -69,7 +70,7 @@ export default function AdminLayout() {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="bg-white border-b border-black/5 h-16 flex items-center px-8 justify-between shrink-0">
+        <header className="bg-white border-b border-black/5 h-16 flex items-center px-4 md:px-8 justify-between shrink-0">
           <p className="text-sm text-textmuted">
             Signed in as <strong className="text-primary">{admin?.name}</strong>
           </p>
@@ -77,7 +78,7 @@ export default function AdminLayout() {
             View Live Site ↗
           </a>
         </header>
-        <main className="flex-1 p-8 overflow-y-auto relative">
+        <main className="admin-main flex-1 p-4 md:p-8 overflow-y-auto relative">
           <Outlet />
         </main>
       </div>

@@ -1,25 +1,16 @@
 export default function CategoryTabs({ tabs, active, onChange }) {
   return (
-    <div className="flex flex-wrap gap-1 mb-10 border-b border-black/10">
+    <div className="flex flex-wrap justify-center gap-2 mb-10">
       {tabs.map((tab) => (
         <button
           key={tab}
           onClick={() => onChange(tab)}
-          className={`relative px-5 py-3 text-sm font-medium overflow-hidden isolate transition-colors duration-200 ${
-            active === tab ? "text-accent" : "text-textmuted hover:text-primary"
+          aria-pressed={active === tab}
+          className={`px-5 py-2 rounded-full text-sm font-semibold border transition-colors ${
+            active === tab ? "bg-primary border-primary text-white" : "bg-white border-black/10 text-textmuted hover:border-primary/40"
           }`}
         >
-          <span
-            className={`absolute inset-0 -z-10 bg-black/5 origin-left transition-transform duration-300 ease-out ${
-              active === tab ? "scale-x-0" : "scale-x-0 hover:scale-x-100"
-            }`}
-          />
           {tab}
-          <span
-            className={`absolute left-3 right-3 -bottom-px h-[2px] bg-accent origin-left transition-transform duration-300 ${
-              active === tab ? "scale-x-100" : "scale-x-0"
-            }`}
-          />
         </button>
       ))}
     </div>

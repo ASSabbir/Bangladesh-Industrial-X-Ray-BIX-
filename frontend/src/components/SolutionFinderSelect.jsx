@@ -68,16 +68,7 @@ export default function SolutionFinderSelect({
 
       {open && !disabled && (
         <div className="absolute left-0 right-0 top-full z-30 bg-white border border-black/10 shadow-lg">
-          <div className="px-4 pt-3 pb-2 border-b border-black/10">
-            <input
-              ref={searchRef}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search"
-              aria-label={`Search ${placeholder.toLowerCase()}`}
-              className="w-full text-sm outline-none placeholder:text-gray-400"
-            />
-          </div>
+          
           <ul role="listbox" className="max-h-64 overflow-y-auto">
             {filtered.length === 0 && (
               <li className="px-4 py-3 text-sm text-textmuted">No matches</li>

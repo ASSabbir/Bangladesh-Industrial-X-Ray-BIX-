@@ -1,3 +1,4 @@
+import { useSeo } from "../components/Seo";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -28,6 +29,8 @@ export default function ProjectDetail() {
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
   }, [id]);
+
+  useSeo(project?.title || project?.name, project?.shortDescription || project?.description);
 
   if (loading) return <Loader />;
   if (notFound || !project)
