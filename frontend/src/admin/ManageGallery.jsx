@@ -12,7 +12,7 @@ const config = {
     { name: "title", label: "Title", kind: "text", required: true, placeholder: "Radiographic Testing on Gas Pipeline" },
     { name: "category", label: "Category", kind: "select", required: true, options: CATEGORY_OPTIONS },
     { name: "image", label: "Gallery Image", kind: "image", required: true },
-    { name: "description", label: "Description", kind: "textarea" },
+    { name: "description", label: "Description", kind: "richtext" },
     { name: "projectName", label: "Related Project Name", kind: "text" },
   ],
   emptyItem: { title: "", category: "", image: "", description: "", projectName: "", published: true },

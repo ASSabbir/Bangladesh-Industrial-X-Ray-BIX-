@@ -1,3 +1,5 @@
+import RichText from "../components/RichText";
+import { useSeo } from "../components/Seo";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import api from "../api/axios";
@@ -24,6 +26,8 @@ export default function TrainingDetail() {
       .finally(() => setLoading(false));
   }, [id]);
 
+  useSeo(item?.title || item?.name, item?.shortDescription || item?.description);
+
   if (loading) return <Loader />;
   if (notFound || !item) return <EmptyState title="Training program not found" />;
 
@@ -44,14 +48,14 @@ export default function TrainingDetail() {
               {item.courseDescription && (
                 <div>
                   <h2 className="text-xl font-bold text-primary mb-3">Overview</h2>
-                  <p className="text-textmuted leading-relaxed">{item.courseDescription}</p>
+                  <RichText text={item.courseDescription} className="text-textmuted leading-relaxed" />
                 </div>
               )}
 
               {item.details && (
                 <div>
                   <h2 className="text-xl font-bold text-primary mb-3">Course Details</h2>
-                  <p className="text-textmuted leading-relaxed whitespace-pre-line">{item.details}</p>
+                  <RichText text={item.details} className="text-textmuted leading-relaxed" />
                 </div>
               )}
 

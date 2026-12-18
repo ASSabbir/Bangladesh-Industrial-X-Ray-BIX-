@@ -16,8 +16,9 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
-  const login = async (email, password) => {
-    const { data } = await api.post("/auth/login", { email, password });
+  const login = async (email, password, otp) => {
+    const { data } = await api.post("/auth/login", { email, password, otp });
+    if (data.otpRequired) return data;
     localStorage.setItem("bix_admin_token", data.token);
     localStorage.setItem("bix_admin_info", JSON.stringify(data.admin));
     setAdmin(data.admin);

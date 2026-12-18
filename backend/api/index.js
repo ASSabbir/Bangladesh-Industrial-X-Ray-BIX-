@@ -1,7 +1,5 @@
-// Vercel serverless entry point. Vercel treats any exported function with
-// the (req, res) signature as a request handler — an Express app already
-// matches that signature, so exporting it directly is enough; no extra
-// adapter library needed.
-const app = require("../app");
+"use strict";
 
-module.exports = app;
+// Vercel / serverless entry point: exports the Express app (no app.listen).
+// NOTE: uploads are disabled on serverless unless UPLOAD_DIR points to persistent storage.
+module.exports = require("../src/app");

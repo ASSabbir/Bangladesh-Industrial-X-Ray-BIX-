@@ -11,9 +11,9 @@ const config = {
   fields: [
     { name: "title", label: "Title", kind: "text", required: true, placeholder: "Radiography Testing (X-Ray & Gamma Ray)" },
     { name: "category", label: "Category", kind: "select", required: true, options: CATEGORY_OPTIONS },
-    { name: "shortDescription", label: "Short Description", kind: "textarea", placeholder: "One or two sentence summary shown on cards." },
-    { name: "introduction", label: "Introduction", kind: "textarea" },
-    { name: "detailedDescription", label: "Detailed Description", kind: "textarea" },
+    { name: "shortDescription", label: "Short Description", kind: "richtext", placeholder: "One or two sentence summary shown on cards." },
+    { name: "introduction", label: "Introduction", kind: "richtext" },
+    { name: "detailedDescription", label: "Detailed Description", kind: "richtext" },
     { name: "workingProcess", label: "Working Process Steps", kind: "steps" },
     { name: "features", label: "Why Choose This Service (Features)", kind: "list" },
     { name: "benefits", label: "Service Benefits", kind: "list" },

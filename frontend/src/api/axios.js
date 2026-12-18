@@ -17,7 +17,7 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401 && localStorage.getItem("bix_admin_token")) {
+    if (error.response && error.response.status === 401 && error.response.data?.message !== "Current password is incorrect" && localStorage.getItem("bix_admin_token")) {
       localStorage.removeItem("bix_admin_token");
       localStorage.removeItem("bix_admin_info");
       if (window.location.pathname.startsWith("/admin") && window.location.pathname !== "/admin/login") {

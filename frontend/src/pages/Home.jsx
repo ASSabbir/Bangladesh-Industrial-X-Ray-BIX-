@@ -6,7 +6,7 @@ import ServiceCard from "../components/ServiceCard";
 import EquipmentCard from "../components/EquipmentCard";
 import SectionHeading from "../components/SectionHeading";
 import Loader from "../components/Loader";
-import heroVideo from "../assets/video/0925.mp4";
+import heroVideo from "../assets/video/0925-web.mp4";
 import PartnersMarquee from "../components/PartnersMarquee";
 import AboutPreview from "../components/AboutPreview";
 import TestimonialsSlider from "../components/TestimonialsSlider";
@@ -34,6 +34,7 @@ import logo21 from "../assets/image/partners/21.webp";
 import StatsCounter from "../components/StatsCounter";
 import SolutionFinderForm from "../components/SolutionFinderForm";
 import ExploreSolutions from "../components/Exploresolutions";
+import HeroVideo from "../components/HeroVideo";
 
 const CLIENT_LOGOS = [
   "Chevron",

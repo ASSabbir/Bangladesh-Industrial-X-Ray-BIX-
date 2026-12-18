@@ -32,8 +32,14 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 flex justify-center duration-200 bg-white ${scrolled ? "shadow-lg" : ""}`}
+      className={`sticky top-0 z-50 flex flex-col items-center duration-200 bg-white ${scrolled ? "shadow-lg" : ""}`}
     >
+      <div className="hidden md:block w-full bg-primary text-white text-xs">
+        <div className="container-page max-w-[1400px] flex justify-between py-2">
+          <span>ISO/IEC 17025:2017 BAB accredited NDT company</span>
+          <span className="flex gap-5"><a href="tel:+8801712519316">+880 1712 519 316</a><a href="mailto:faiz@bixndt.com">faiz@bixndt.com</a></span>
+        </div>
+      </div>
       <nav
         className={`container-page max-w-[1400px] w-full grid grid-cols-[auto_1fr_auto] items-center gap-4 transition-all duration-200 ${scrolled ? "py-2.5" : "py-4"}`}
       >
@@ -45,7 +51,7 @@ export default function Navbar() {
           />
         </Link>
 
-        <div className="hidden lg:flex items-center justify-center gap-6 xl:gap-8">
+        <div className="hidden xl:flex items-center justify-center gap-5 2xl:gap-7">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
@@ -65,7 +71,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        <div className="hidden lg:flex items-center justify-end shrink-0">
+        <div className="hidden xl:flex items-center justify-end shrink-0">
           <img
             src={badge35}
             className={`transition-all duration-200 ${scrolled ? "w-12" : "w-22"}`}
@@ -74,7 +80,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="lg:hidden p-2 text-primary justify-self-end col-start-3"
+          className="xl:hidden p-2 text-primary justify-self-end col-start-3"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -83,7 +89,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-white border-t border-black/5 px-4 pb-4 shadow-lg">
+        <div className="xl:hidden absolute top-full left-0 w-full bg-white border-t border-black/5 px-4 pb-4 shadow-lg max-h-[75vh] overflow-y-auto">
           <div className="flex flex-col gap-1 pt-2">
             {NAV_LINKS.map((link) => (
               <NavLink

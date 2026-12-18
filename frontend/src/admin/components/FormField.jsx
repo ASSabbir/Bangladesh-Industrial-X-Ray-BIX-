@@ -1,6 +1,7 @@
 import ImageUploadField from "./ImageUploadField";
 import ImageListUploadField from "./ImageListUploadField";
 import ArrayTextAreaField from "./ArrayTextAreaField";
+import RichTextField from "./RichTextField";
 import RelatedEquipmentField from "./RelatedEquipmentField";
 
 // Native HTML <input> types this form is allowed to render for plain fields.
@@ -49,6 +50,9 @@ export default function FormField({ field, value, onChange }) {
           </select>
         </div>
       );
+
+    case "richtext":
+      return <RichTextField key={name} label={label} value={value || ""} onChange={handle} />;
 
     case "textarea":
       return (

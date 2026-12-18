@@ -3,7 +3,7 @@ import PageImage from "./PageImage";
 
 export default function PageHeader({ eyebrow, title, breadcrumb, image }) {
   return (
-    <div className="relative bg-primary text-white overflow-hidden">
+    <div className="page-header relative text-white overflow-hidden">
       {image && (
         <PageImage src={image} alt={title} className="absolute inset-0 w-full h-full object-cover opacity-20" />
       )}

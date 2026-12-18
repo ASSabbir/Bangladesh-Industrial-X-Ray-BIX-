@@ -6,53 +6,36 @@ export default function ProjectCard({ project }) {
   return (
     <Link
       to={`/completed-projects/${project._id}`}
-      className="card flex flex-col h-full group hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200"
+      className="group flex flex-col h-full bg-white rounded-2xl border border-black/5 p-3 shadow-sm transition-shadow duration-300 hover:shadow-xl"
     >
-      <div className="relative overflow-hidden">
+      <div className="w-full aspect-[4/3] overflow-hidden rounded-xl">
         <PageImage
           src={project.images?.[0]}
           alt={project.projectName}
           label={project.projectName}
-          className="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        {project.yearOfExecution && (
-          <span className="absolute top-3 right-3 bg-primary/90 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
-            {project.yearOfExecution}
-          </span>
-        )}
       </div>
 
-      <div className="p-5 sm:p-6 flex flex-col flex-1">
-        {project.workCategory && (
-          <span className="text-accent text-[11px] sm:text-xs font-bold uppercase tracking-wide mb-2">
-            {project.workCategory}
-          </span>
-        )}
+      <div className="flex flex-col flex-1 px-2 pt-4 pb-2">
+        <h3 className="text-lg font-bold text-primary leading-snug line-clamp-2">{project.projectName}</h3>
+        {project.summary && <p className="mt-2 text-sm text-textmuted line-clamp-2">{project.summary}</p>}
 
-        <h3 className="font-semibold text-primary text-base sm:text-lg leading-snug mb-2 group-hover:text-accent transition-colors">
-          {project.projectName}
-        </h3>
-
-        <p className="text-textmuted text-sm mb-4 line-clamp-2 flex-1">
-          {project.summary}
-        </p>
-
-        <div className="flex items-center justify-between pt-3 border-t border-black/5">
-          <div className="flex items-center gap-2 min-w-0">
-            {project.contractorLogo && (
-              <img
-                src={resolveImageUrl(project.contractorLogo)}
-                alt={project.contractorName}
-                className="w-6 h-6 rounded-full object-cover shrink-0 bg-background"
-              />
-            )}
-            <span className="text-xs text-textmuted truncate">
-              {project.clientName}
+        <div className="mt-auto pt-4">
+          {project.clientName && (
+            <div className="flex items-center gap-2 mb-3">
+              {project.contractorLogo && (
+                <img src={resolveImageUrl(project.contractorLogo)} alt={project.contractorName || ""} className="w-7 h-7 rounded-full object-cover shrink-0" />
+              )}
+              <span className="text-sm font-medium text-primary truncate">{project.clientName}</span>
+            </div>
+          )}
+          <div className="flex items-center justify-between gap-3 border-t border-black/10 pt-3 text-sm">
+            <span className="text-textmuted truncate">
+              {[project.workCategory, project.yearOfExecution].filter(Boolean).join(" · ")}
             </span>
+            <span className="ml-auto shrink-0 font-semibold text-primary">View project →</span>
           </div>
-          <span className="text-accent text-xs font-semibold shrink-0 ml-3">
-            View Details →
-          </span>
         </div>
       </div>
     </Link>

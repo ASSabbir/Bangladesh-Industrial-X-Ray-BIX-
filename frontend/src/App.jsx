@@ -30,6 +30,7 @@ import ManageEquipment from "./admin/ManageEquipment";
 import ManageGallery from "./admin/ManageGallery";
 import ManageProjects from "./admin/ManageProjects";
 import ManageTraining from "./admin/ManageTraining";
+import SecuritySettings from "./admin/SecuritySettings";
 import SolutionFinder from "./pages/SolutionFinder";
 
 
@@ -79,6 +80,7 @@ export default function App() {
           <Route path="gallery" element={<ManageGallery />} />
           <Route path="projects" element={<ManageProjects />} />
           <Route path="training" element={<ManageTraining />} />
+          <Route path="security" element={<SecuritySettings />} />
         </Route>
 
         {/* 404 catch-all */}

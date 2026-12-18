@@ -1,3 +1,5 @@
+import RichText from "../components/RichText";
+import { useSeo } from "../components/Seo";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import api from "../api/axios";
@@ -38,6 +40,8 @@ export default function EquipmentDetail() {
       .catch(() => setCategoryGallery([]));
   }, [item?.category]);
 
+  useSeo(item?.title || item?.name, item?.shortDescription || item?.description);
+
   if (loading) return <Loader />;
   if (notFound || !item) return <EmptyState title="Equipment not found" />;
 
@@ -55,7 +59,7 @@ export default function EquipmentDetail() {
             <PageImage src={item.image} label={item.name} className="w-full h-72 object-cover rounded-lg" />
             <div>
               <h2 className="text-xl font-bold text-primary mb-3">Description</h2>
-              <p className="text-textmuted leading-relaxed">{item.description}</p>
+              <RichText text={item.description} className="text-textmuted leading-relaxed" />
             </div>
 
             {item.specifications?.length > 0 && (
